@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="app" aria-busy="true">
+  <header class="masthead">
+    <div class="radar-mark" aria-hidden="true">
+      <svg viewBox="0 0 120 120" width="84" height="84">
+        <circle cx="60" cy="60" r="56" fill="none" stroke="#2dd4bf" stroke-width="1" opacity="0.5"/>
+        <circle cx="60" cy="60" r="38" fill="none" stroke="#2dd4bf" stroke-width="1" opacity="0.35"/>
+        <circle cx="60" cy="60" r="20" fill="none" stroke="#2dd4bf" stroke-width="1" opacity="0.25"/>
+        <line x1="60" y1="4" x2="60" y2="116" stroke="#2dd4bf" stroke-width="1" opacity="0.2"/>
+        <line x1="4" y1="60" x2="116" y2="60" stroke="#2dd4bf" stroke-width="1" opacity="0.2"/>
+        <path d="M60 60 L60 6 A54 54 0 0 1 114 60 Z" fill="#2dd4bf" opacity="0.22"/>
+        <circle cx="88" cy="38" r="4" fill="#f5b942"/>
+        <circle cx="40" cy="82" r="3" fill="#f5b942"/>
+        <circle cx="76" cy="86" r="2.5" fill="#e6edf7"/>
+        <circle cx="60" cy="60" r="3" fill="#2dd4bf"/>
+      </svg>
+    </div>
+    <div class="masthead-text">
+      <h1>TOKEN RADAR</h1>
+      <p class="tagline">Which pre-token protocol is worth farming next — and what it is worth if it launches.</p>
+      <p class="meta" id="meta-line">Loading the snapshot…</p>
+    </div>
+  </header>
+
+  <section class="stats" id="stats" aria-label="Headline figures"></section>
+
+  <nav class="tabs" id="tabs" aria-label="Views">
+    <button type="button" data-tab="pre-token" class="active">Pre-token board</button>
+    <button type="button" data-tab="live">Already trading</button>
+    <button type="button" data-tab="method">How it is scored</button>
+  </nav>
+
+  <section id="board-view">
+    <div class="controls" id="controls"></div>
+    <div class="table-wrap">
+      <table id="board-table">
+        <thead id="board-head"></thead>
+        <tbody id="board-body"></tbody>
+      </table>
+    </div>
+    <p class="note" id="board-note"></p>
+    <section id="detail" class="detail" aria-label="Protocol detail"></section>
+  </section>
+
+  <section id="live-view" hidden>
+    <p class="lede">These protocols already record a token, so the market has priced them and there is no launch left to farm. They are shown apart — the board never mixes a traded token's market cap with a pre-token protocol's implied value.</p>
+    <div class="table-wrap">
+      <table id="live-table">
+        <thead id="live-head"></thead>
+        <tbody id="live-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="method-view" hidden>
+    <h2>How the radar scores</h2>
+    <div id="method-body"></div>
+  </section>
+
+  <footer class="foot" id="foot"></footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
